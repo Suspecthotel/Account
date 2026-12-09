@@ -13,7 +13,7 @@
 <head>
 <title>Log in , Sign up and Delete</title>
 </head>
-<body onload="document.getElementById('ip').innerHTML= await parseip('get','','','');">
+<body onload=" parseip('get','','','');">
 
 <script>
   let URL = "https://p1.suspecthotel.workers.dev/"
@@ -90,6 +90,10 @@ headers: { "Content-Type": "application/json" },
   if(what == "update"){ resp = await updateuser(usr,psw,oldpsw);}
   if(what == "delete"){ resp = await deleteuser(usr,psw,oldpsw);}
     let body = await resp.json();
+
+  //same here as above in parseres
+  document.getElementById('ip').innerHTML= body.ip;
+  
     return body.ip;            // the ip as a string
   }
 
