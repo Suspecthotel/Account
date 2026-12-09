@@ -1,0 +1,118 @@
+ <!--  // the body needs: 
+    // password: string
+    // username: string 
+    // method: string, from "get, post, update, delete" 
+
+// server returns: {res:"TRUE", ip:ip} or {res:"FALSE", ip:ip}
+
+-->
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Log in , Sign up and Delete</title>
+</head>
+<body onload="document.getElementById('ip').innerHTML= parseip(getuser('',''));">
+
+<script>
+  let URL = "https://p1.suspecthotel.workers.dev/"
+  function getuser(usr,psw){
+   resp =  async fetch(URL, {
+     body:{
+       "username":usr,
+       "username":psw,
+       "method":"get"
+     }
+   });
+  return resp;} // type of resp is Response object
+
+  
+  function postuser(usr,psw){
+   resp =  async fetch(URL, {
+     body:{
+       "username":usr,
+       "username":psw,
+       "method":"post"
+     }
+   });
+  return resp;} // type of resp is Response object
+
+
+    function updateuser(usr,psw){
+   resp =  async fetch(URL, {
+     body:{
+       "username":usr,
+       "username":psw,
+       "method":"update"
+     }
+   });
+  return resp;} // type of resp is Response object
+
+
+    function deleteuser(usr,psw){
+   resp =  async fetch(URL, {
+     body:{
+       "username":usr,
+       "username":psw,
+       "method":"delete"
+     }
+   });
+  return resp;} // type of resp is Response object
+
+
+  function parseres(resp){
+    let body = await resp.json();
+    return body.res;           // the string 
+  }
+
+  function parseip(resp){
+    let body = await resp.json();
+    return body.ip;            // the ip as a string
+  }
+
+
+  
+  
+</script>
+  
+<h1>Log in here: </h1>
+<p> your ip: </p>
+  <p id="ip"><p>
+  
+<!-- <input style="width:70%;" type="text" id="username"placeholder="Enter username" oninput="let input =document.getElementById('message1').value; checkIfUsernamePresent(input);"> -->
+<<input style="width:70%;" type="text" id="username1"placeholder="Enter username">
+  <br>
+<input style="width:70%;" type="text" id="psw1"placeholder="Enter Password">
+<br>
+  <br>
+  <br>
+ <!--        <button onclick="document.getElementById('output1').innerHTML = calculate1(document.getElementById('message1').value)"> LOG IN ! </button>          -->
+  <button onclick=" let usr = document.getElementById('username1').value; let psw = document.getElementById('psw1').value; 
+    document.getElementById('output1').innerHTML = parseres( getuser(usr, psw) ); "> LOG IN ! </button>
+  <br>
+  <br>
+  <br>
+    <button onclick=" let usr = document.getElementById('username1').value; let psw = document.getElementById('psw1').value; 
+    document.getElementById('output1').innerHTML = parseres( postuser(usr, psw) ); "> CREATE AND UPDATE ACCOUNT ! </button>
+   <br>
+  <br>
+  <br>
+    <button onclick=" let usr = document.getElementById('username1').value; let psw = document.getElementById('psw1').value; 
+    document.getElementById('output1').innerHTML = parseres( deleteuser(usr, psw) ); "> DELETE ACCOUNT ! </button>
+  <br>
+  <br>
+  <br>
+  <p id="output1"></p>
+  <br>
+  <br>
+  <br>
+  <br>
+
+
+
+
+
+
+  
+</body>
+</html>
