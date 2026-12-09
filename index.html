@@ -13,12 +13,13 @@
 <head>
 <title>Log in , Sign up and Delete</title>
 </head>
-<body onload="document.getElementById('ip').innerHTML= parseip(getuser('',''));">
+<body onload="document.getElementById('ip').innerHTML= await parseip('get','','','');">
 
 <script>
   let URL = "https://p1.suspecthotel.workers.dev/"
-  function getuser(usr,psw, oldpsw){
-   resp =  await fetch(URL, {
+ async function getuser(usr,psw, oldpsw){
+   resp =  await fetch(URL, {method: "POST",
+headers: { "Content-Type": "application/json" },
      body: JSON.stringify({
        "username":usr,
        "password":psw,
@@ -29,48 +30,65 @@
   return resp;} // type of resp is Response object
 
   
-  function postuser(usr,psw, oldpsw){
-   resp =  async fetch(URL, {
-     body:{
+async  function postuser(usr,psw, oldpsw){
+   resp =  await fetch(URL, {method: "POST",
+headers: { "Content-Type": "application/json" },
+     body: JSON.stringify({
        "username":usr,
        "password":psw,
        "method":"post",
        "oldpsw":oldpsw
-     }
+     })
    });
   return resp;} // type of resp is Response object
 
 
-    function updateuser(usr,psw, oldpsw){
-   resp =  async fetch(URL, {
-     body:{
+async    function updateuser(usr,psw, oldpsw){
+   resp =  await fetch(URL, {method: "POST",
+headers: { "Content-Type": "application/json" },
+     body: JSON.stringify({
        "username":usr,
        "password":psw,
        "method":"update",
        "oldpsw":oldpsw
-     }
+     })
    });
   return resp;} // type of resp is Response object
 
 
-    function deleteuser(usr,psw, oldpsw){
-   resp =  async fetch(URL, {
-     body:{
+  async  function deleteuser(usr,psw, oldpsw){
+   resp =  await fetch(URL, {method: "POST",
+headers: { "Content-Type": "application/json" },
+     body: JSON.stringify({
        "username":usr,
        "password":psw,
        "method":"delete",
        "oldpsw":oldpsw
-     }
+     })
    });
   return resp;} // type of resp is Response object
 
 
- async function parseres(resp){
+ async function parseres(what,usr,psw,oldpsw){ //what is "delete, get, post, update"
+  let resp = "";
+  if(what == "get"){ resp = await getuser(usr,psw,oldpsw);}
+  if(what == "post"){ resp =await postuser(usr,psw,oldpsw);}
+  if(what == "update"){ resp = await updateuser(usr,psw,oldpsw);}
+  if(what == "delete"){ resp = await deleteuser(usr,psw,oldpsw);}
     let body = await resp.json();
+
+  //writes into the field itself. Want to change this ... but needs await & async in every button...
+   document.getElementById('output1').innerHTML = body.res;
+  
     return body.res;           // the string 
   }
 
- async function parseip(resp){
+ async function parseip(what,usr,psw,oldpsw){
+   let resp = "";
+  if(what == "get"){ resp = await getuser(usr,psw,oldpsw);}
+  if(what == "post"){ resp = await postuser(usr,psw,oldpsw);}
+  if(what == "update"){ resp = await updateuser(usr,psw,oldpsw);}
+  if(what == "delete"){ resp = await deleteuser(usr,psw,oldpsw);}
     let body = await resp.json();
     return body.ip;            // the ip as a string
   }
@@ -95,18 +113,20 @@
   <br>
   <br>
  <!--        <button onclick="document.getElementById('output1').innerHTML = calculate1(document.getElementById('message1').value)"> LOG IN ! </button>          -->
-  <button onclick=" let usr = document.getElementById('username1').value; let psw = document.getElementById('psw1').value; 
-    document.getElementById('output1').innerHTML = parseres( getuser(usr, psw, oldpsw) ); "> LOG IN ! </button>
+  <button onclick=" let usr = document.getElementById('username1').value; let psw = document.getElementById('psw1').value; let oldpsw = document.getElementById('oldpsw1').value;
+    parseres( 'get',usr, psw, oldpsw); "> LOG IN ! </button>
   <br>
   <br>
   <br>
-    <button onclick=" let usr = document.getElementById('username1').value; let psw = document.getElementById('psw1').value; 
-    document.getElementById('output1').innerHTML = parseres( postuser(usr, psw, oldpsw) ); "> CREATE AND UPDATE ACCOUNT ! </button>
-   <br>
+<!--    <button onclick=" let usr = document.getElementById('username1').value; let psw = document.getElementById('psw1').value; let oldpsw = document.getElementById('oldpsw1').value;
+    document.getElementById('output1').innerHTML = parseres('post',usr, psw, oldpsw); "> CREATE OR UPDATE ACCOUNT ! </button>            -->
+ <button onclick=" let usr = document.getElementById('username1').value; let psw = document.getElementById('psw1').value; let oldpsw = document.getElementById('oldpsw1').value;
+    parseres('post',usr, psw, oldpsw); "> CREATE OR UPDATE ACCOUNT ! </button>   
+ <br>
   <br>
   <br>
-    <button onclick=" let usr = document.getElementById('username1').value; let psw = document.getElementById('psw1').value; 
-    document.getElementById('output1').innerHTML = parseres( deleteuser(usr, psw, oldpsw) ); "> DELETE ACCOUNT ! </button>
+    <button onclick=" let usr = document.getElementById('username1').value; let psw = document.getElementById('psw1').value; let oldpsw = document.getElementById('oldpsw1').value;
+   parseres( 'delete',usr, psw, oldpsw); "> DELETE ACCOUNT ! </button>
   <br>
   <br>
   <br>
