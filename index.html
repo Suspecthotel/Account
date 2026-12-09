@@ -2,6 +2,7 @@
     // password: string
     // username: string 
     // method: string, from "get, post, update, delete" 
+    // If I have update or post, I need to add oldpsw 
 
 // server returns: {res:"TRUE", ip:ip} or {res:"FALSE", ip:ip}
 
@@ -16,45 +17,49 @@
 
 <script>
   let URL = "https://p1.suspecthotel.workers.dev/"
-  function getuser(usr,psw){
+  function getuser(usr,psw, oldpsw){
    resp =  await fetch(URL, {
      body: JSON.stringify({
        "username":usr,
        "password":psw,
-       "method":"get"
+       "method":"get",
+       "oldpsw":oldpsw
      })
    });
   return resp;} // type of resp is Response object
 
   
-  function postuser(usr,psw){
+  function postuser(usr,psw, oldpsw){
    resp =  async fetch(URL, {
      body:{
        "username":usr,
        "password":psw,
-       "method":"post"
+       "method":"post",
+       "oldpsw":oldpsw
      }
    });
   return resp;} // type of resp is Response object
 
 
-    function updateuser(usr,psw){
+    function updateuser(usr,psw, oldpsw){
    resp =  async fetch(URL, {
      body:{
        "username":usr,
        "password":psw,
-       "method":"update"
+       "method":"update",
+       "oldpsw":oldpsw
      }
    });
   return resp;} // type of resp is Response object
 
 
-    function deleteuser(usr,psw){
+    function deleteuser(usr,psw, oldpsw){
    resp =  async fetch(URL, {
      body:{
        "username":usr,
        "password":psw,
-       "method":"delete"
+       "method":"delete",
+       "oldpsw":oldpsw
      }
    });
   return resp;} // type of resp is Response object
@@ -82,23 +87,26 @@
 <!-- <input style="width:70%;" type="text" id="username"placeholder="Enter username" oninput="let input =document.getElementById('message1').value; checkIfUsernamePresent(input);"> -->
 <<input style="width:70%;" type="text" id="username1"placeholder="Enter username">
   <br>
+ <br>
 <input style="width:70%;" type="text" id="psw1"placeholder="Enter Password">
 <br>
+ <br>
+ <input style="width:70%;" type="text" id="oldpsw1"placeholder="Enter Old Password (Only if you create or delete an account)">
   <br>
   <br>
  <!--        <button onclick="document.getElementById('output1').innerHTML = calculate1(document.getElementById('message1').value)"> LOG IN ! </button>          -->
   <button onclick=" let usr = document.getElementById('username1').value; let psw = document.getElementById('psw1').value; 
-    document.getElementById('output1').innerHTML = parseres( getuser(usr, psw) ); "> LOG IN ! </button>
+    document.getElementById('output1').innerHTML = parseres( getuser(usr, psw, oldpsw) ); "> LOG IN ! </button>
   <br>
   <br>
   <br>
     <button onclick=" let usr = document.getElementById('username1').value; let psw = document.getElementById('psw1').value; 
-    document.getElementById('output1').innerHTML = parseres( postuser(usr, psw) ); "> CREATE AND UPDATE ACCOUNT ! </button>
+    document.getElementById('output1').innerHTML = parseres( postuser(usr, psw, oldpsw) ); "> CREATE AND UPDATE ACCOUNT ! </button>
    <br>
   <br>
   <br>
     <button onclick=" let usr = document.getElementById('username1').value; let psw = document.getElementById('psw1').value; 
-    document.getElementById('output1').innerHTML = parseres( deleteuser(usr, psw) ); "> DELETE ACCOUNT ! </button>
+    document.getElementById('output1').innerHTML = parseres( deleteuser(usr, psw, oldpsw) ); "> DELETE ACCOUNT ! </button>
   <br>
   <br>
   <br>
