@@ -17,12 +17,12 @@
 <script>
   let URL = "https://p1.suspecthotel.workers.dev/"
   function getuser(usr,psw){
-   resp =  async fetch(URL, {
-     body:{
+   resp =  await fetch(URL, {
+     body: JSON.stringify({
        "username":usr,
-       "username":psw,
+       "password":psw,
        "method":"get"
-     }
+     })
    });
   return resp;} // type of resp is Response object
 
@@ -31,7 +31,7 @@
    resp =  async fetch(URL, {
      body:{
        "username":usr,
-       "username":psw,
+       "password":psw,
        "method":"post"
      }
    });
@@ -42,7 +42,7 @@
    resp =  async fetch(URL, {
      body:{
        "username":usr,
-       "username":psw,
+       "password":psw,
        "method":"update"
      }
    });
@@ -53,19 +53,19 @@
    resp =  async fetch(URL, {
      body:{
        "username":usr,
-       "username":psw,
+       "password":psw,
        "method":"delete"
      }
    });
   return resp;} // type of resp is Response object
 
 
-  function parseres(resp){
+ async function parseres(resp){
     let body = await resp.json();
     return body.res;           // the string 
   }
 
-  function parseip(resp){
+ async function parseip(resp){
     let body = await resp.json();
     return body.ip;            // the ip as a string
   }
