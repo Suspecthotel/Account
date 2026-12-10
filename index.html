@@ -84,9 +84,10 @@ headers: { "Content-Type": "application/json" },
 
   //writes into the field itself. Want to change this ... but needs await & async in every button...
    document.getElementById('output1').innerHTML = body.res;
-  if(  document.getElementById('output1').innerHTML == "TRUE" && what =="get"){
+  
+ /* if(  document.getElementById('output1').innerHTML == "TRUE" && what =="get"){
     document.getElementById('nameoutput1').innerHTML = document.getElementById('username1').value; 
-  }
+  } */
   
     return body.res;           // the string 
   }
@@ -151,8 +152,8 @@ When deleting, write your old password into the old password field.
   <br>
   <p id="output1"></p>
   <br>
- YOUR ACCOUNT IS: 
- <p id="nameoutput1"></p>
+<!-- YOUR ACCOUNT IS: 
+ <p id="nameoutput1"></p>-->
   <br>
   <br>
   <br>
