@@ -76,9 +76,7 @@ headers: { "Content-Type": "application/json" },
   if(what == "update"){ resp = await updateuser(usr,psw,oldpsw);}
   if(what == "delete"){ resp = await deleteuser(usr,psw,oldpsw);}
 
-
-    console.log("HTTP status:", resp.status);
-    console.log("Response:", await resp.clone().text());
+  
   
     let body = await resp.json();
 
@@ -95,9 +93,6 @@ headers: { "Content-Type": "application/json" },
   if(what == "update"){ resp = await updateuser(usr,psw,oldpsw);}
   if(what == "delete"){ resp = await deleteuser(usr,psw,oldpsw);}
 
-
-    console.log("HTTP status:", resp.status);
-    console.log("Response:", await resp.clone().text());
   
     let body = await resp.json();
 
